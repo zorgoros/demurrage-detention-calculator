@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demurrage and detention calculator: containers and rail wagons - Mostafa Saeedan</title>
+    <meta name="description" content="Count free days, tiered daily rates and the deadlines for container demurrage and detention or rail wagon idle time, with every date in the Gregorian and Persian calendars." />
+    <meta name="theme-color" content="#0f1729" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Demurrage and detention calculator: containers and rail wagons" />
+    <meta property="og:description" content="Free time, tiered daily rates and the last free day in both calendars, for containers and rail wagons." />
+    <meta property="og:image" content="https://mostahub.com/insights/share/demurrage-detention-calculator.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mostahub.com/insights/demurrage-detention-calculator/" />
+    <!-- Fonts: Big Shoulders Display for display, Inter for text, Vazirmatn for the Persian interface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;600;700&family=Vazirmatn:wght@400..800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-100 dark:bg-slate-950 font-sans antialiased min-h-screen">
+    <div id="root"></div>
+    <!-- Static, so it reads without the app: what the tool is, its sources and where it comes from (mostahub docs/insights-guide.md, section 8). -->
+    <footer id="source" lang="en" dir="ltr" class="border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+      <div class="max-w-[74rem] mx-auto px-4 py-8 grid gap-6 md:grid-cols-[1fr_auto]">
+        <div class="max-w-[40rem] space-y-2">
+          <p class="font-display font-bold uppercase tracking-[0.14em] text-slate-900 dark:text-slate-100">Written for this site</p>
+          <p>The calculator counts the free days and the daily charges of a container’s demurrage and detention, or a rail wagon’s idle time, from the tariff you enter. It runs in your browser: nothing you enter is sent anywhere.</p>
+          <p><b class="text-slate-800 dark:text-slate-200">Sources and scope.</b> US federal rules define demurrage and detention together as charges “related to the use of marine terminal space (e.g., land) or shipping containers” (<a class="text-sky-700 dark:text-sky-400 hover:underline" href="https://www.law.cornell.edu/cfr/text/46/541.3" target="_blank" rel="noopener noreferrer">46 CFR 541.3, Cornell LII</a>). How a tariff splits them, demurrage inside the terminal and detention outside, follows common trade usage; when each clock starts and stops is set by each carrier’s or terminal’s tariff. Wagon idle charges follow the railway’s or the wagon owner’s contract. Persian dates come from the browser’s own calendar data (Unicode CLDR). Sources reviewed 19 November 2026.</p>
+          <p>Results are indicative. The example tariff is invented for illustration. Check every figure against your carrier’s tariff and your contract.</p>
+        </div>
+        <nav aria-label="Site" class="flex flex-col gap-1 md:items-end">
+          <a class="inline-flex items-center min-h-[44px] text-sky-700 dark:text-sky-400 hover:underline" href="../">← All insights</a>
+          <a class="inline-flex items-center min-h-[44px] text-sky-700 dark:text-sky-400 hover:underline" href="https://www.linkedin.com/in/frt-mosa/" target="_blank" rel="noopener noreferrer">Follow Mostafa on LinkedIn ↗</a>
+          <p class="mt-2">© <span id="year">2026</span> Mostahub. All Rights Reserved.</p>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

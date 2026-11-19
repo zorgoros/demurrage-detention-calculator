@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Figures line up in columns (font-mono is Inter here). Persian: no letter-spacing, it breaks the joins. */
+@layer base {
+  .font-mono { font-variant-numeric: tabular-nums; }
+  [dir='rtl'] * { letter-spacing: 0 !important; }
+}
+
+/* Print only the worksheet, on white (dark backgrounds never reach paper). */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; color: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; color-scheme: light; }
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area {
+    position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important;
+    background: #fff !important; border: none !important; box-shadow: none !important; padding: 0 !important;
+  }
+  #print-area, #print-area :is(h2, h3, h4, p, span, dt, dd, td, th, li, b) { color: #0f172a !important; }
+  #print-area :is(section, div, table, tr) { border-color: #cbd5e1 !important; }
+  #print-area p[class*='bg-amber'] { background: #fffbeb !important; }
+  .no-print, #source { display: none !important; }
+}
