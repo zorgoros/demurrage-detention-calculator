@@ -1,0 +1,107 @@
+/* A port at dusk: the quay, the yard, the gate and the depot on a sandy island, and a container that waits day by day.
+   Amber for money and time; the bands go from green (free) through amber and orange to red. The shared workbench is
+   assets/css/insights-tool.css; this file keeps the colours and the tool's own parts (the SMGS page's form controls reused). */
+:root { --bg:#0c2f3d; --text:#eefaf7; --muted:#b9d6d2; --accent:#ffb547; --accent-ink:#2a1700; --accent-light:#9a5a00; --focus:#ffffff; --line:rgb(255 255 255 / .2); --stage-bg:linear-gradient(#0f3b4f,#1b6c7a); --shade:7 32 42; --panel:10 44 56;
+  --free:#16a34a; --b0:#eab308; --b1:#f97316; --b2:#dc2626; --b3:#c026d3; --b4:#7c3aed; }
+.stage[data-beat="calc"] .mood { opacity:1; background:linear-gradient(rgb(12 47 61 / .58), rgb(12 47 61 / .58)), repeating-linear-gradient(90deg, rgb(255 181 71 / .06) 0 1px, transparent 1px 44px); }
+
+/* Form controls, as on the SMGS page: a calendar switch, Persian date selects, choices and boxes to tick */
+.hint { margin:6px 0 0; font-size:.875rem; color:var(--muted); }
+.note { color:var(--muted); }
+.cal { display:inline-flex; margin-top:16px; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+.cal button { min-height:44px; padding:8px 16px; border:0; font:inherit; font-weight:600; color:var(--muted); background:transparent; cursor:pointer; }
+.cal button[aria-pressed="true"] { color:var(--accent-ink); background:var(--accent); }
+.jdate { display:grid; grid-template-columns:4.5rem 1fr 5.5rem; gap:8px; }
+.jdate label, .choice label, .check { display:grid; gap:4px; font-size:.8125rem; font-weight:600; color:var(--muted); }
+.choice { display:grid; gap:8px; margin-top:14px; }
+.choice label, .check { grid-template-columns:auto 1fr; align-items:start; gap:10px; min-height:44px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; font-size:.875rem; font-weight:400; cursor:pointer; }
+.choice b { display:block; color:var(--text); }
+.bench > .panel :is(.choice, .check) input { width:20px; min-height:20px; height:20px; margin:2px 0 0; padding:0; border:0; background:none; accent-color:var(--accent); }
+.choice label:has(input:checked) { border-color:var(--accent); }
+.check { margin-top:10px; align-self:end; }
+.bench > .panel :is(.cal, .opts) button:focus-visible, .choice input:focus-visible, .check input:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+.bench > .panel [aria-invalid="true"] { border-color:#ff8a80; box-shadow:0 0 0 1px #ff8a80; }
+.err, .errs { margin:8px 0 0; font-size:.875rem; font-weight:600; color:#ffc1b8; }
+.errs { padding-inline-start:1.2rem; }
+.actions .primary { background:var(--accent); color:var(--accent-ink); font-weight:600; }
+.actions button:disabled { opacity:.45; cursor:not-allowed; }
+
+/* The shared form floats each legend; flex and grid boxes would sit beside it at zero width, so they start below it. */
+.bench > .panel fieldset > :not(legend) { clear:both; }
+
+/* Options to compare: one tab each, with its total */
+.opts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.opts button { display:grid; gap:2px; min-height:52px; min-width:7.5rem; padding:8px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; text-align:start; color:var(--text); background:var(--surface); cursor:pointer; }
+.opts button small { font-size:.8125rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.opts button[aria-selected="true"] { border-color:var(--accent); box-shadow:inset 0 -3px 0 var(--accent); }
+.linked { margin-top:8px; padding:10px 12px; border:1px dashed var(--accent); border-radius:10px; }
+.linked .actions { margin-block:8px 0; }
+
+/* A clock inside the shipment or the tariff */
+.clock { margin-top:18px; padding-top:12px; border-top:1px dashed var(--line); }
+.clock-title { margin:0; font:700 1rem/1.2 var(--display); letter-spacing:.1em; text-transform:uppercase; color:var(--text); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; align-items:end; }
+.bands { display:grid; gap:8px; margin:6px 0 0; padding:0; list-style:none; }
+.bands li { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px; border:1px solid var(--line); border-radius:10px; }
+.band-days { min-width:6.5rem; font-weight:600; font-size:.875rem; }
+.bench > .panel .bands .band-to { width:5rem; }
+.bench > .panel .bands .band-rate { width:7.5rem; }
+.band-unit { font-size:.8125rem; color:var(--muted); }
+.band-x { margin-inline-start:auto; width:44px; height:44px; border:1px solid var(--line); border-radius:10px; font:700 1.2rem/1 var(--display); color:var(--text); background:transparent; cursor:pointer; }
+
+/* Currencies */
+.rates { display:grid; gap:8px; margin:12px 0 0; padding:0; list-style:none; }
+.rates li { display:grid; grid-template-columns:minmax(7rem, auto) 1fr auto; align-items:center; gap:8px; }
+.rates label { font-size:.875rem; font-weight:600; }
+.rate-note { grid-column:1 / -1; font-size:.8125rem; color:var(--muted); }
+
+/* Day by day: the scrubber above the paper */
+.player { margin:0 0 14px; padding:14px; border:1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius:14px; background:rgb(var(--panel) / .85); }
+.player-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; }
+.player-head b { font:800 1.15rem/1.2 var(--display); letter-spacing:.06em; text-transform:uppercase; }
+.player-head span { color:var(--muted); font-size:.875rem; }
+.player-row { display:flex; align-items:center; gap:8px; margin-top:10px; }
+.player-row button { min-width:44px; min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:10px; font:inherit; font-weight:600; color:var(--text); background:var(--surface); cursor:pointer; }
+.player-row button.primary { color:var(--accent-ink); background:var(--accent); }
+.player-row button:disabled { opacity:.45; cursor:not-allowed; }
+.player-row input[type="range"] { flex:1; min-width:6rem; accent-color:var(--accent); }
+.player-row button:focus-visible, .player-row input:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+.player-cost { display:flex; align-items:center; gap:8px; margin:10px 0 0; font-size:.9375rem; }
+
+/* The worksheet: the comparison, then the selected option's clocks */
+.empty { margin:0; color:#475569; }
+.big { margin:4px 0 2px; color:#0f172a; }
+.big b { font:900 3rem/1 var(--display); font-variant-numeric:tabular-nums; }
+.big span { font-weight:600; color:#475569; }
+.sub-total { margin:2px 0; color:#334155; font-variant-numeric:tabular-nums; }
+.detail { margin-top:14px; }
+.clock-sheet { margin-top:16px; padding-top:12px; border-top:2px solid #e2e8f0; }
+.clock-name { display:flex; justify-content:space-between; gap:12px; margin:0 0 8px; font-variant-numeric:tabular-nums; }
+.clock-name b { font:800 1rem/1.2 var(--display); letter-spacing:.1em; text-transform:uppercase; color:#0f172a; }
+.sheet-err { color:#b91c1c; font-weight:600; }
+.timeline { display:flex; gap:1px; height:14px; margin:0 0 10px; border-radius:4px; overflow:hidden; }
+.timeline span { flex:1; min-width:2px; }
+.free, .sw.free, .timeline .free { background:var(--free); }
+.b0 { background:var(--b0); } .b1 { background:var(--b1); } .b2 { background:var(--b2); } .b3 { background:var(--b3); } .b4 { background:var(--b4); }
+.sw { display:inline-block; width:10px; height:10px; margin-inline-end:6px; border-radius:2px; vertical-align:baseline; }
+.rows { display:grid; grid-template-columns:minmax(8rem,45%) 1fr; margin:0; border-top:1px solid #e2e8f0; }
+.rows :is(dt, dd) { margin:0; padding:6px 0; border-bottom:1px solid #e2e8f0; }
+.rows dt { font-weight:600; color:#334155; }
+.rows dd { font-variant-numeric:tabular-nums; }
+.note-box { margin:10px 0; padding:10px 12px; color:#7a4100; background:#fff1cf; border-radius:8px; font-weight:600; }
+.table-wrap { overflow-x:auto; }
+.sheet table { width:100%; margin-top:10px; border-collapse:collapse; font-size:.875rem; font-variant-numeric:tabular-nums; }
+.sheet :is(th, td) { padding:6px 4px; text-align:end; border-bottom:1px solid #e2e8f0; }
+.sheet :is(th, td):first-child { text-align:start; }
+.sheet thead th { font-weight:600; color:#475569; }
+.compare tr.is-selected { background:#fff7e6; }
+.row-link { padding:0; border:0; font:inherit; font-weight:700; color:#0f172a; text-decoration:underline; text-underline-offset:3px; background:none; cursor:pointer; min-height:32px; }
+.row-link:focus-visible { outline:2px solid #0f172a; outline-offset:2px; }
+
+@media (max-width:899px) {
+  .two { grid-template-columns:1fr; }
+  .big b { font-size:2.5rem; }
+  .rates li { grid-template-columns:1fr auto; }
+  .rates li label { grid-column:1 / -1; }
+}
+@media print { .player { display:none; } .row-link { text-decoration:none; } }

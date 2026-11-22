@@ -1,17 +1,36 @@
 # Demurrage & detention calculator
 
-Counts the free days and the daily charges for container demurrage and detention (apart or combined) and for rail wagon idle time, from the tariff the user enters. Every date shows in the Gregorian and Persian calendars. English and Persian (right to left), with the light and dark themes of mostahub.com.
+A tool page for mostahub.com. It counts free days and tiered daily charges for container demurrage and detention (apart or combined) and for rail wagon idle time.
+- **Compare:** several options side by side. An option can follow another option's shipment or tariff, so the same shipment can be tried under several tariffs.
+- **Currencies:** totals convert into a report currency, using the day's online rates or the reader's own rates.
+- **Dates:** every date shows in the Gregorian and Persian calendars.
+- **Languages:** English, Persian (right to left) and Russian, one page each.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3001
+npm run dev     # http://localhost:3001 (and /fa/, /ru/)
 npm test        # engine tests (Node's own test runner, no packages)
-npm run build
+npm run build   # dist/: index.html, fa/, ru/ and assets/
 ```
 
-`npm run build:site` writes the build into `../../mostahub.com/insights/demurrage-detention-calculator/`. Run it only when the tool is approved for the site.
+`npm run build:site` writes the build into `../../mostahub.com/insights/demurrage-detention-calculator/`. Run it only when the tool is approved for the site. That step also needs `https://open.er-api.com` added to `connect-src` in the site's `_headers`.
 
-- `src/engine/calendar.ts`: ISO dates and Persian dates, from the browser's calendar data. Ported from mostahub.com's `assets/js/content-tools.js`.
-- `src/engine/charges.ts`: one charge clock: its validation, the days counted, the price bands and the total.
-- `src/form.ts`: the form state, the example tariff (invented), and parsing that also accepts Persian digits.
-- `src/components/`: the form (`ClockCard`, `DateField`) and the live worksheet (`ResultSheet`: copy as text, print).
+## How it fits the site
+- **Shared frame:** the page uses the site's own frame and is not bundled with it.
+  - `assets/css/*` and `assets/js/insights-prefs.js`, `scenes.js`, `insights-post.js` and `insights-world.js` are linked with `vite-ignore`, so the build leaves those tags as they are.
+  - In dev, `vite.config.ts` serves `/assets/*` read-only from `../../mostahub.com/assets`, so the dev pages look exactly like the site.
+- **Markup:** the same as the site's tool pages (the SMGS page is the model).
+  - The `.bench` holds the form panel and the `.brief-col` with the paper `.sheet`.
+  - `src/theme.css` keeps this page's colours and its own parts.
+- **Island:** `src/world.ts` draws the port with `Scenes.kit` and moves it with `InsightsWorld.mount`. The day scrubber moves the container or wagon, and the day posts light up green for free days, then in the bands' colours.
+- **Language:** each HTML page sets `<html lang>` and the app reads it. The site's Settings button switches between pages.
+
+## Code
+- `src/engine/`: pure and tested.
+  - `calendar.ts`: ISO dates and Persian dates, ported from the site's `content-tools.js`.
+  - `charges.ts`: one clock (validation, days, bands, total, running cost).
+  - `money.ts`: rates and conversion through USD.
+- `src/cases.ts`: options and the links between them (`resolve`, `setLink` and `removeOption`; links never chain), and the invented example.
+- `src/model.ts`: what the page shows for each option.
+- `src/components/`: the form fields, the date field in both calendars, the rates panel, the day player and the worksheet.
+- `index.html`, `fa/index.html`, `ru/index.html`: the static words, the sources and the frame.

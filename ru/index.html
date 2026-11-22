@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор демереджа и детеншена: контейнеры и вагоны - Mostafa Saeedan</title>
+  <meta name="description" content="Посчитайте свободные дни и ступенчатую суточную плату за демередж и детеншен контейнера или простой вагона, сравните варианты в одной валюте и получите даты по григорианскому и персидскому календарям.">
+  <meta name="theme-color" content="#0c2f3d">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Калькулятор демереджа и детеншена">
+  <meta property="og:description" content="Свободные дни, ступени суточной ставки и последний свободный день для контейнеров и вагонов, со сравнением вариантов и валют.">
+  <meta property="og:image" content="https://mostahub.com/insights/share/demurrage-detention-calculator-ru.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-11-22">
+  <link rel="canonical" href="https://mostahub.com/insights/demurrage-detention-calculator/ru/">
+  <link rel="alternate" hreflang="en" href="https://mostahub.com/insights/demurrage-detention-calculator/">
+  <link rel="alternate" hreflang="fa" href="https://mostahub.com/insights/demurrage-detention-calculator/fa/">
+  <link rel="alternate" hreflang="ru" href="https://mostahub.com/insights/demurrage-detention-calculator/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://mostahub.com/insights/demurrage-detention-calculator/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;600;700&family=Vazirmatn:wght@400..800&display=swap" rel="stylesheet">
+  <link vite-ignore rel="stylesheet" href="../../../assets/css/scenes.css">
+  <link vite-ignore rel="stylesheet" href="../../../assets/css/insights-post.css">
+  <link vite-ignore rel="stylesheet" href="../../../assets/css/insights-world.css">
+  <link vite-ignore rel="stylesheet" href="../../../assets/css/insights-tool.css">
+  <link vite-ignore rel="stylesheet" href="../../../assets/css/insights-prefs.css">
+  <script vite-ignore src="../../../assets/js/insights-prefs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tool">Перейти к инструменту</a>
+
+  <div class="stage" id="stage" data-beat="hero" aria-hidden="true">
+    <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
+    <svg id="land" focusable="false"><g id="cam"><g id="back"></g><g id="mid"></g><g id="front"></g><g id="fx"></g></g></svg>
+    <div class="mood"></div>
+    <div class="shade"></div>
+  </div>
+
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="back" href="../../">← Все публикации</a>
+      <span class="by">Mostafa Saeedan</span>
+      <a class="lang" href="../" hreflang="en" lang="en">English</a><a class="lang" href="../fa/" hreflang="fa" lang="fa">فارسی</a>
+    </div>
+    <div class="route" aria-hidden="true"><div class="route-fill"></div></div>
+  </header>
+
+  <main id="story" class="tool-page">
+<section class="beat hero" data-stop data-beat="hero"><div class="wrap"><p class="eyebrow">Порты, терминалы и железная дорога · контейнеры и вагоны</p><h1 class="title">Свободные дни,<br>потом плата</h1><p class="dek">Посчитайте свободные дни и суточную плату за демередж и детеншен контейнера или простой вагона. Сравните варианты в одной валюте; каждая дата дана по григорианскому и персидскому календарям.</p><dl class="facts"><div><dt>Написано для</dt><dd>Mostahub</dd></div><div><dt>Формат</dt><dd>Интерактивный инструмент</dd></div><div><dt>Дата</dt><dd><time datetime="2026-11-22">22 ноября 2026</time></dd></div></dl><a class="start" href="#tool">Посчитать <span aria-hidden="true">↓</span></a></div></section>
+<section class="beat bench-beat" id="tool" data-stop data-beat="calc"><div class="wrap bench" id="app"><noscript><p class="panel">Калькулятору нужен JavaScript. Пояснения и источники ниже читаются и без него.</p></noscript></div></section>
+<section class="beat end about" data-stop data-beat="summary"><div class="wrap about-grid"><div class="panel"><h2>Два счётчика, один контейнер</h2><p class="lead">Демередж идёт, пока гружёный контейнер стоит в порту или на терминале. Детеншен идёт, пока контейнер перевозчика находится за его пределами, до возврата порожнего.</p><p>Тариф даёт несколько свободных дней, затем берёт суточную ставку, которая растёт ступенями. Некоторые тарифы объединяют оба счётчика в один. Простой вагона на станции или подъездном пути оплачивается так же, по договору с железной дорогой или владельцем вагона.</p></div><div class="panel tone-warn"><h2>Решает тариф, а не пример</h2><p class="lead">Каждый перевозчик и терминал сам задаёт свободные дни, ступени и события, с которых начинается и на которых заканчивается каждый счётчик.</p><p>Используйте расчёт, чтобы спланировать дату возврата и проверить счёт построчно. Тарифы в примерах на этой странице вымышлены.</p></div><div class="panel"><div class="source" id="source"><h2>Источники и рамки</h2><p>Федеральные правила США определяют демередж и детеншен вместе как сборы, связанные с использованием площади морского терминала или контейнеров (<a href="https://www.law.cornell.edu/cfr/text/46/541.3" target="_blank" rel="noopener noreferrer" hreflang="en">46 CFR 541.3, Cornell LII, англ.</a>). Деление, принятое здесь (демередж на терминале, детеншен за его пределами), следует обычной практике; события счётчиков задаёт каждый тариф. Плата за простой вагона следует договору с железной дорогой или владельцем вагона.</p><p>Курсы валют: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" hreflang="en">Rates By Exchange Rate API</a> (открытый доступ, обновление раз в сутки). Страница запрашивает только курсы дня и не отправляет ничего из введённого. Опубликованный курс иранского риала может сильно отличаться от рыночного: введите свой. Персидские даты берутся из календарных данных самого браузера (Unicode CLDR). Источники проверены 22 ноября 2026 года.</p><p>Расчёт и примеры — учебное дополнение Mostafa Saeedan, не юридическая консультация; связь с каким-либо перевозчиком не подразумевается.</p></div></div></div><div class="wrap about-foot"><div class="origin" id="origin"><p class="origin-from">Написано для этого сайта</p><p>Расчёт для дней, когда контейнер или вагон ждёт, и того, сколько стоит каждый день.</p><a class="origin-btn" href="https://www.linkedin.com/in/frt-mosa/" target="_blank" rel="noopener noreferrer">Mostafa в LinkedIn ↗</a></div><nav class="more" aria-label="Связанные темы"><p class="more-label">Ещё по теме</p><ul><li><a href="../../smgs-delivery-period/ru/">Срок доставки по СМГС</a></li><li><a href="../../equipment-number-checker/ru/">Проверка номеров контейнеров и вагонов</a></li><li><a href="../../chargeable-weight-calculator/ru/">Платный вес и погрузочные метры</a></li></ul><a class="all" href="../../">← Все публикации</a></nav></div></section>
+</main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span data-year-start="2025" data-current-year>2025</span> Mostahub. Все права защищены.</p>
+      <p>
+        <a href="../../../index.html">Главная</a> |
+        <a href="../../../sections/business.html">Бизнес</a> |
+        <a href="../../../sections/personal.html">Личное</a> |
+        <a href="../../">Публикации</a>
+      </p>
+    </div>
+  </footer>
+
+  <script vite-ignore src="../../../assets/js/scenes.js"></script>
+  <script vite-ignore src="../../../assets/js/insights-post.js"></script>
+  <script vite-ignore src="../../../assets/js/insights-world.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

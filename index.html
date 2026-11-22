@@ -1,43 +1,77 @@
-<!doctype html>
-<html lang="en" dir="ltr" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Demurrage and detention calculator: containers and rail wagons - Mostafa Saeedan</title>
-    <meta name="description" content="Count free days, tiered daily rates and the deadlines for container demurrage and detention or rail wagon idle time, with every date in the Gregorian and Persian calendars." />
-    <meta name="theme-color" content="#0f1729" />
-    <meta property="og:type" content="article" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Demurrage and detention calculator: containers and rail wagons" />
-    <meta property="og:description" content="Free time, tiered daily rates and the last free day in both calendars, for containers and rail wagons." />
-    <meta property="og:image" content="https://mostahub.com/insights/share/demurrage-detention-calculator.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://mostahub.com/insights/demurrage-detention-calculator/" />
-    <!-- Fonts: Big Shoulders Display for display, Inter for text, Vazirmatn for the Persian interface -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;600;700&family=Vazirmatn:wght@400..800&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-slate-100 dark:bg-slate-950 font-sans antialiased min-h-screen">
-    <div id="root"></div>
-    <!-- Static, so it reads without the app: what the tool is, its sources and where it comes from (mostahub docs/insights-guide.md, section 8). -->
-    <footer id="source" lang="en" dir="ltr" class="border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-      <div class="max-w-[74rem] mx-auto px-4 py-8 grid gap-6 md:grid-cols-[1fr_auto]">
-        <div class="max-w-[40rem] space-y-2">
-          <p class="font-display font-bold uppercase tracking-[0.14em] text-slate-900 dark:text-slate-100">Written for this site</p>
-          <p>The calculator counts the free days and the daily charges of a container’s demurrage and detention, or a rail wagon’s idle time, from the tariff you enter. It runs in your browser: nothing you enter is sent anywhere.</p>
-          <p><b class="text-slate-800 dark:text-slate-200">Sources and scope.</b> US federal rules define demurrage and detention together as charges “related to the use of marine terminal space (e.g., land) or shipping containers” (<a class="text-sky-700 dark:text-sky-400 hover:underline" href="https://www.law.cornell.edu/cfr/text/46/541.3" target="_blank" rel="noopener noreferrer">46 CFR 541.3, Cornell LII</a>). How a tariff splits them, demurrage inside the terminal and detention outside, follows common trade usage; when each clock starts and stops is set by each carrier’s or terminal’s tariff. Wagon idle charges follow the railway’s or the wagon owner’s contract. Persian dates come from the browser’s own calendar data (Unicode CLDR). Sources reviewed 19 November 2026.</p>
-          <p>Results are indicative. The example tariff is invented for illustration. Check every figure against your carrier’s tariff and your contract.</p>
-        </div>
-        <nav aria-label="Site" class="flex flex-col gap-1 md:items-end">
-          <a class="inline-flex items-center min-h-[44px] text-sky-700 dark:text-sky-400 hover:underline" href="../">← All insights</a>
-          <a class="inline-flex items-center min-h-[44px] text-sky-700 dark:text-sky-400 hover:underline" href="https://www.linkedin.com/in/frt-mosa/" target="_blank" rel="noopener noreferrer">Follow Mostafa on LinkedIn ↗</a>
-          <p class="mt-2">© <span id="year">2026</span> Mostahub. All Rights Reserved.</p>
-        </nav>
-      </div>
-    </footer>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demurrage and detention calculator: containers and rail wagons - Mostafa Saeedan</title>
+  <meta name="description" content="Count free days and tiered daily charges for container demurrage and detention or rail wagon idle time, compare options in one currency, and read every date in the Gregorian and Persian calendars.">
+  <meta name="theme-color" content="#0c2f3d">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Demurrage and detention calculator">
+  <meta property="og:description" content="Free days, daily bands and the last free day for containers and rail wagons, compared across options and currencies.">
+  <meta property="og:image" content="https://mostahub.com/insights/share/demurrage-detention-calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-11-22">
+  <link rel="canonical" href="https://mostahub.com/insights/demurrage-detention-calculator/">
+  <link rel="alternate" hreflang="en" href="https://mostahub.com/insights/demurrage-detention-calculator/">
+  <link rel="alternate" hreflang="fa" href="https://mostahub.com/insights/demurrage-detention-calculator/fa/">
+  <link rel="alternate" hreflang="ru" href="https://mostahub.com/insights/demurrage-detention-calculator/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://mostahub.com/insights/demurrage-detention-calculator/">
+  <!-- Fonts: Big Shoulders Display for display, Inter for text, Vazirmatn for the Persian link -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;600;700&family=Vazirmatn:wght@400..800&display=swap" rel="stylesheet">
+  <!-- The site's shared frame, loaded from mostahub.com at runtime (vite-ignore: the build leaves these tags alone) -->
+  <link vite-ignore rel="stylesheet" href="../../assets/css/scenes.css">
+  <link vite-ignore rel="stylesheet" href="../../assets/css/insights-post.css">
+  <link vite-ignore rel="stylesheet" href="../../assets/css/insights-world.css">
+  <link vite-ignore rel="stylesheet" href="../../assets/css/insights-tool.css">
+  <link vite-ignore rel="stylesheet" href="../../assets/css/insights-prefs.css">
+  <script vite-ignore src="../../assets/js/insights-prefs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tool">Skip to the tool</a>
+
+  <!-- The world: drawn and moved by the app (src/world.ts). Decorative; the page carries all the content. -->
+  <div class="stage" id="stage" data-beat="hero" aria-hidden="true">
+    <svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
+    <svg id="land" focusable="false"><g id="cam"><g id="back"></g><g id="mid"></g><g id="front"></g><g id="fx"></g></g></svg>
+    <div class="mood"></div>
+    <div class="shade"></div>
+  </div>
+
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="back" href="../">← All insights</a>
+      <span class="by">Mostafa Saeedan</span>
+      <a class="lang" href="fa/" hreflang="fa" lang="fa">فارسی</a><a class="lang" href="ru/" hreflang="ru" lang="ru">Русский</a>
+    </div>
+    <div class="route" aria-hidden="true"><div class="route-fill"></div></div>
+  </header>
+
+  <main id="story" class="tool-page">
+<section class="beat hero" data-stop data-beat="hero"><div class="wrap"><p class="eyebrow">Ports, terminals and rail · containers and wagons</p><h1 class="title">Free days,<br>then fees</h1><p class="dek">Count the free days and the daily charges for container demurrage and detention, or a rail wagon’s idle time. Compare options in one currency, with every date in the Gregorian and Persian calendars.</p><dl class="facts"><div><dt>Written for</dt><dd>Mostahub</dd></div><div><dt>Format</dt><dd>Interactive tool</dd></div><div><dt>Date</dt><dd><time datetime="2026-11-22">22 Nov 2026</time></dd></div></dl><a class="start" href="#tool">Count the charges <span aria-hidden="true">↓</span></a></div></section>
+<section class="beat bench-beat" id="tool" data-stop data-beat="calc"><div class="wrap bench" id="app"><noscript><p class="panel">The calculator needs JavaScript. The explanation and the sources below read without it.</p></noscript></div></section>
+<section class="beat end about" data-stop data-beat="summary"><div class="wrap about-grid"><div class="panel"><h2>Two clocks, one container</h2><p class="lead">Demurrage runs while a full container stays in the port or terminal. Detention runs while the carrier’s container is outside, until the empty one is back.</p><p>A tariff gives a number of free days, then charges a daily rate that rises in bands. Some tariffs merge the two clocks into one. A rail wagon held at a station or a siding is charged the same way, under the railway’s or the wagon owner’s contract.</p></div><div class="panel tone-warn"><h2>The tariff decides, not the example</h2><p class="lead">Each carrier and terminal sets its own free days, its bands and the events that start and stop each clock.</p><p>Use the worksheet to plan a return date and to check an invoice line by line. The example tariffs on this page are invented.</p></div><div class="panel"><div class="source" id="source"><h2>Sources and scope</h2><p>US federal rules define demurrage and detention together as charges “related to the use of marine terminal space (e.g., land) or shipping containers” (<a href="https://www.law.cornell.edu/cfr/text/46/541.3" target="_blank" rel="noopener noreferrer">46 CFR 541.3, Cornell LII</a>). The split used here, demurrage inside the terminal and detention outside, follows common trade usage; each tariff sets its own clock events. Wagon idle charges follow the railway’s or the wagon owner’s contract.</p><p>Exchange rates: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a> (open access, updated daily). The page asks for the day’s rates and sends nothing you type. For the Iranian rial the published rate can differ widely from the market rate: enter your own. Persian dates come from the browser’s own calendar data (Unicode CLDR). Sources reviewed 22 November 2026.</p><p>The worksheet and its examples are educational additions by Mostafa Saeedan, not legal advice, and no carrier affiliation is implied.</p></div></div></div><div class="wrap about-foot"><div class="origin" id="origin"><p class="origin-from">Written for this site</p><p>A worksheet for the days a container or a wagon waits, and what each day costs.</p><a class="origin-btn" href="https://www.linkedin.com/in/frt-mosa/" target="_blank" rel="noopener noreferrer">Follow Mostafa on LinkedIn ↗</a></div><nav class="more" aria-label="Related topics"><p class="more-label">Keep exploring</p><ul><li><a href="../smgs-delivery-period/">SMGS delivery period</a></li><li><a href="../wagon-turnaround/">Wagon turnaround</a></li><li><a href="../equipment-number-checker/">Equipment number checker</a></li><li><a href="../chargeable-weight-calculator/">Chargeable weight</a></li></ul><a class="all" href="../">← All insights</a></nav></div></section>
+</main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span data-year-start="2025" data-current-year>2025</span> Mostahub. All Rights Reserved.</p>
+      <p>
+        <a href="../../index.html">Home</a> |
+        <a href="../../sections/business.html">Business</a> |
+        <a href="../../sections/personal.html">Personal</a> |
+        <a href="../">Insights</a>
+      </p>
+    </div>
+  </footer>
+
+  <script vite-ignore src="../../assets/js/scenes.js"></script>
+  <script vite-ignore src="../../assets/js/insights-post.js"></script>
+  <script vite-ignore src="../../assets/js/insights-world.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
 </html>

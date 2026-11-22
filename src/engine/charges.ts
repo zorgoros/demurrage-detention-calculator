@@ -113,3 +113,14 @@ export function computeClock(c: ClockInput, asOf: string): ClockOutcome {
     nextDayRate,
   };
 }
+
+/** What the clock has cost by the end of day `day` (1-based), from its rows: the day scrubber's running total. */
+export function costUpTo(r: ClockResult, day: number): number {
+  return r.rows.reduce((sum, row) => sum + row.rate * Math.max(0, Math.min(row.to ?? Infinity, day) - row.from + 1), 0);
+}
+
+/** The band a day falls in: -1 for a free day, otherwise the index of its row. */
+export function bandOf(r: ClockResult, day: number): number {
+  if (day <= r.freeDays) return -1;
+  return r.rows.findIndex((row) => day >= row.from && day <= (row.to ?? Infinity));
+}

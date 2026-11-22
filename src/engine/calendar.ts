@@ -53,11 +53,12 @@ export function gregorian(jy: number, jm: number, jd: number): string | null {
   return null;
 }
 
-/** "20 Nov 2026 (29 Aban 1405)" in English, "29 آبان 1405 (20 Nov 2026)" in Persian: Latin digits in both (mostahub.com design rules). */
-export function bothCalendars(iso: string, lang: 'en' | 'fa'): string {
+/** "20 Nov 2026 (29 Aban 1405)", "29 آبان 1405 (20 Nov 2026)", "20 ноября 2026 г. (29 Aban 1405)": Latin digits in all (mostahub.com design rules). */
+export function bothCalendars(iso: string, lang: 'en' | 'fa' | 'ru'): string {
   const [y, m, d] = jalali(iso);
   const g = new Date(iso + 'T00:00:00Z');
   const greg = `${g.getUTCDate()} ${g.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${g.getUTCFullYear()}`;
   if (lang === 'fa') return `${d} ${PERSIAN_MONTHS_FA[m - 1]} ${y} (${ltr(greg)})`;
+  if (lang === 'ru') return `${g.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} (${d} ${PERSIAN_MONTHS_EN[m - 1]} ${y})`;
   return `${greg} (${d} ${PERSIAN_MONTHS_EN[m - 1]} ${y})`;
 }
