@@ -3,6 +3,8 @@ import { activeClocks, type ClockId, num, type Shipment, type Tariff } from '../
 import type { ClockError } from '../engine/charges.ts';
 import { fill, type Language, type Strings } from '../i18n/translations.ts';
 import { DateField } from './DateField.tsx';
+import { Term } from './Term.tsx';
+import { type TermId, TERMS } from '../i18n/terms.ts';
 
 interface Common {
   lang: Language;
@@ -23,6 +25,14 @@ export const ShipmentFields: React.FC<Common & { s: Shipment; onChange: (s: Ship
 }) => {
   const set = (patch: Partial<Shipment>) => onChange({ ...s, ...patch });
   const setDates = (id: ClockId, patch: Partial<Shipment['dates'][ClockId]>) => set({ dates: { ...s.dates, [id]: { ...s.dates[id], ...patch } } });
+  // Gate-out ends demurrage and starts detention; the empty return ends detention: those labels explain themselves.
+  const dateLabel = (id: ClockId, which: 'start' | 'end') => {
+    const text = which === 'start' ? t.startLabel[id] : t.endLabel[id];
+    const term: TermId | null =
+      (id === 'detention' && which === 'start') || (id === 'demurrage' && which === 'end') ? 'gateOut'
+      : which === 'end' && (id === 'detention' || id === 'combined') ? 'emptyReturn' : null;
+    return term ? <Term id={term} lang={lang}>{text}</Term> : text;
+  };
   return (
     <>
       <div className="choice" role="radiogroup" aria-label={t.equipment}>
@@ -38,7 +48,7 @@ export const ShipmentFields: React.FC<Common & { s: Shipment; onChange: (s: Ship
           {(['separate', 'combined'] as const).map((m) => (
             <label key={m}>
               <input type="radio" name={`${uid}-mode`} checked={s.mode === m} onChange={() => set({ mode: m })} />
-              <span><b>{t[m]}</b> {m === 'separate' ? t.separateHint : t.combinedHint}</span>
+              <span><b>{m === 'combined' ? <Term id="combined" lang={lang}>{t[m]}</Term> : t[m]}</b> {m === 'separate' ? t.separateHint : t.combinedHint}</span>
             </label>
           ))}
         </div>
@@ -53,11 +63,11 @@ export const ShipmentFields: React.FC<Common & { s: Shipment; onChange: (s: Ship
 
       {activeClocks(s).map((id) => (
         <div className="clock" key={id}>
-          <p className="clock-title">{t.clockTitle[id]}</p>
+          <p className="clock-title"><Term id={id as TermId} lang={lang}>{t.clockTitle[id]}</Term></p>
           <p className="hint">{t.clockHelp[id]}</p>
           <div className="two">
-            <DateField id={`${uid}-${id}-start`} label={t.startLabel[id]} value={s.dates[id].start} onChange={(v) => setDates(id, { start: v })} calendar={calendar} lang={lang} t={t} />
-            <DateField id={`${uid}-${id}-end`} label={t.endLabel[id]} value={s.dates[id].end} onChange={(v) => setDates(id, { end: v })} calendar={calendar} lang={lang} t={t} disabled={s.dates[id].stillOut} />
+            <DateField id={`${uid}-${id}-start`} label={dateLabel(id, 'start')} value={s.dates[id].start} onChange={(v) => setDates(id, { start: v })} calendar={calendar} lang={lang} t={t} />
+            <DateField id={`${uid}-${id}-end`} label={dateLabel(id, 'end')} value={s.dates[id].end} onChange={(v) => setDates(id, { end: v })} calendar={calendar} lang={lang} t={t} disabled={s.dates[id].stillOut} />
           </div>
           <label className="check">
             <input type="checkbox" checked={s.dates[id].stillOut} onChange={(e) => setDates(id, { stillOut: e.target.checked })} />
@@ -72,13 +82,13 @@ export const ShipmentFields: React.FC<Common & { s: Shipment; onChange: (s: Ship
 
 /** What it costs: the billing currency and, for each clock the shipment uses, the free days and the bands. */
 export const TariffFields: React.FC<Common & { tariff: Tariff; onChange: (t: Tariff) => void; clocks: ClockId[]; uid: string }> = ({
-  tariff, onChange, clocks, t, errors, uid,
+  tariff, onChange, clocks, lang, t, errors, uid,
 }) => {
   const setClock = (id: ClockId, patch: Partial<Tariff['clocks'][ClockId]>) =>
     onChange({ ...tariff, clocks: { ...tariff.clocks, [id]: { ...tariff.clocks[id], ...patch } } });
   return (
     <>
-      <label className="field" htmlFor={`${uid}-cur`}><span>{t.currency}</span><small>{t.currencyHint}</small></label>
+      <label className="field" htmlFor={`${uid}-cur`}><span><Term id="billing" lang={lang}>{t.currency}</Term></span><small>{t.currencyHint} <Term id="codes" lang={lang}>{TERMS[lang].items.codes.name}</Term></small></label>
       <input id={`${uid}-cur`} value={tariff.currency} maxLength={3} autoCapitalize="characters" list="currencies"
         onChange={(e) => onChange({ ...tariff, currency: e.target.value.toUpperCase().replace(/[^A-Z]/g, '') })} aria-invalid={!/^[A-Z]{3}$/.test(tariff.currency)} />
       {clocks.map((id) => {
@@ -91,10 +101,10 @@ export const TariffFields: React.FC<Common & { tariff: Tariff; onChange: (t: Tar
         const setTier = (i: number, patch: Partial<(typeof c.tiers)[number]>) => setClock(id, { tiers: c.tiers.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
         return (
           <div className="clock" key={id}>
-            <p className="clock-title">{t.clockTitle[id]}</p>
+            <p className="clock-title"><Term id={id as TermId} lang={lang}>{t.clockTitle[id]}</Term></p>
             <div className="two">
               <div>
-                <label className="field" htmlFor={`${uid}-${id}-free`}><span>{t.freeDays}</span></label>
+                <label className="field" htmlFor={`${uid}-${id}-free`}><span><Term id="freeDays" lang={lang}>{t.freeDays}</Term></span></label>
                 <input id={`${uid}-${id}-free`} inputMode="numeric" value={c.freeDays} onChange={(e) => setClock(id, { freeDays: e.target.value })} />
               </div>
               <label className="check">
@@ -102,7 +112,7 @@ export const TariffFields: React.FC<Common & { tariff: Tariff; onChange: (t: Tar
                 <span>{t.firstDay}</span>
               </label>
             </div>
-            <p className="field"><span>{t.bands}</span></p>
+            <p className="field"><span><Term id="band" lang={lang}>{t.bands}</Term></span></p>
             <ol className="bands">
               {c.tiers.map((tier, i) => {
                 const last = i === c.tiers.length - 1;

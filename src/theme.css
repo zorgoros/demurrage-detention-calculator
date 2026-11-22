@@ -105,3 +105,21 @@
   .rates li label { grid-column:1 / -1; }
 }
 @media print { .player { display:none; } .row-link { text-decoration:none; } }
+
+/* Words that explain themselves: a dotted underline; the note shows on hover, on keyboard focus, and on tap (phones) */
+.term-wrap { position:relative; display:inline; }
+.term { padding:0; border:0; font:inherit; letter-spacing:inherit; text-transform:inherit; color:inherit; background:none; cursor:help;
+  text-decoration:underline dotted; text-decoration-thickness:1.5px; text-underline-offset:3px; }
+.term:focus-visible { outline:2px solid var(--focus); outline-offset:2px; border-radius:2px; }
+.term-tip { display:none; position:absolute; z-index:30; top:calc(100% + 6px); inset-inline-start:0; width:max-content; max-width:min(20rem, 78vw);
+  padding:10px 12px; border-radius:10px; font:400 .8125rem/1.45 Inter, Vazirmatn, system-ui, sans-serif; letter-spacing:0; text-transform:none;
+  color:#f8fafc; background:#0f172a; box-shadow:0 10px 30px rgb(0 0 0 / .35); white-space:normal; }
+.term-tip b { display:block; margin-bottom:2px; }
+.term-wrap:hover .term-tip, .term:focus-visible + .term-tip, .term[aria-expanded="true"] + .term-tip { display:block; }
+.glossary { margin-top:12px; padding:4px 12px; border:1px solid var(--line); border-radius:10px; }
+.glossary summary { display:flex; align-items:center; min-height:44px; font-weight:600; cursor:pointer; }
+.glossary summary:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.glossary dl { display:grid; gap:2px 0; margin:8px 0 10px; font-size:.875rem; }
+.glossary dt { margin-top:8px; font-weight:700; }
+.glossary dd { margin:0; color:var(--muted); }
+@media print { .glossary, .term-tip { display:none !important; } .term { text-decoration:none; } }

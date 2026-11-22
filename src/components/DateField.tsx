@@ -4,7 +4,7 @@ import type { Language, Strings } from '../i18n/translations.ts';
 
 interface Props {
   id: string;
-  label: string;
+  label: React.ReactNode;
   value: string;
   onChange: (iso: string) => void;
   calendar: 'g' | 'j';

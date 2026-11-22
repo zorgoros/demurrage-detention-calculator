@@ -3,6 +3,7 @@ import {
   activeClocks, blankOption, duplicate, exampleOptions, linkTargets, num, type Option, type Part, removeOption, resolve, setLink,
 } from './cases.ts';
 import { ShipmentFields, TariffFields } from './components/Fields.tsx';
+import { Glossary } from './components/Term.tsx';
 import { locate, Player } from './components/Player.tsx';
 import { COMMON, RatesPanel } from './components/RatesPanel.tsx';
 import { Sheet } from './components/Sheet.tsx';
@@ -211,6 +212,7 @@ export const App: React.FC = () => {
         <p className="live-tag"><i className="dot" aria-hidden="true" />{t.liveTag}</p>
         <h2>{t.formTitle}</h2>
         <p className="note">{t.formNote}</p>
+        <Glossary lang={lang} />
         <div className="actions">
           <button type="button" className="primary" onClick={example}>{t.example}</button>
           <button type="button" onClick={startOver}>{t.clear}</button>
@@ -265,7 +267,7 @@ export const App: React.FC = () => {
         <fieldset>
           <legend>{t.currenciesLegend}</legend>
           <RatesPanel report={report} onReport={setReport} inUse={inUse} online={online?.rates ?? null} status={ratesStatus} updated={updated}
-            own={own} onOwn={(c, v) => setOwn((m) => ({ ...m, [c]: v }))} t={t} f={f} />
+            own={own} onOwn={(c, v) => setOwn((m) => ({ ...m, [c]: v }))} lang={lang} t={t} f={f} />
         </fieldset>
 
         <datalist id="currencies">{COMMON.map((c) => <option key={c} value={c} />)}</datalist>
