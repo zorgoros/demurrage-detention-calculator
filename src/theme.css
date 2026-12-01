@@ -3,6 +3,8 @@
    assets/css/insights-tool.css; this file keeps the colours and the tool's own parts (the SMGS page's form controls reused). */
 :root { --bg:#0c2f3d; --text:#eefaf7; --muted:#b9d6d2; --accent:#ffb547; --accent-ink:#2a1700; --accent-light:#9a5a00; --focus:#ffffff; --line:rgb(255 255 255 / .2); --stage-bg:linear-gradient(#0f3b4f,#1b6c7a); --shade:7 32 42; --panel:10 44 56;
   --free:#16a34a; --b0:#eab308; --b1:#f97316; --b2:#dc2626; --b3:#c026d3; --b4:#7c3aed; }
+/* On a phone the hero text sits over the busy port; a shadow keeps the small amber line readable, as the dek's already is. */
+:root:not([data-theme="light"]) .hero .eyebrow { text-shadow:0 1px 2px rgb(0 0 0 / .85), 0 0 16px rgb(7 32 42 / .9); }
 .stage[data-beat="calc"] .mood { opacity:1; background:linear-gradient(rgb(12 47 61 / .58), rgb(12 47 61 / .58)), repeating-linear-gradient(90deg, rgb(255 181 71 / .06) 0 1px, transparent 1px 44px); }
 
 /* Form controls, as on the SMGS page: a calendar switch, Persian date selects, choices and boxes to tick */

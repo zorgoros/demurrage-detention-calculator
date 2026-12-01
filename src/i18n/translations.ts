@@ -156,7 +156,7 @@ const en = {
     'Converted totals use the rates shown under Currencies, not a bank’s rate on the day you pay.',
     'Your carrier’s or terminal’s tariff and your contract decide. A planning and invoice-checking aid, not legal advice.',
   ],
-  privacy: 'Nothing you type is sent or saved. The page asks an exchange-rate service for the day’s rates, and nothing else.',
+  privacy: 'Nothing you type is sent or saved. The page asks this site for the day’s rates, and nothing else.',
   discuss: 'Discuss a shipment with Mostafa ↗',
 };
 
@@ -315,7 +315,7 @@ const fa: Strings = {
     'تبدیل ارز با نرخ‌های بخش ارزهاست، نه نرخ بانک در روز پرداخت.',
     'تعرفه شرکت حمل یا ترمینال و قرارداد شما ملاک است. این برگه برای برنامه‌ریزی و بررسی صورتحساب است، نه نظر حقوقی.',
   ],
-  privacy: 'چیزی از آنچه وارد می‌کنید ارسال یا ذخیره نمی‌شود. صفحه فقط نرخ ارز روز را از یک سرویس نرخ ارز می‌گیرد.',
+  privacy: 'چیزی از آنچه وارد می‌کنید ارسال یا ذخیره نمی‌شود. صفحه فقط نرخ ارز روز را از همین سایت می‌گیرد.',
   discuss: 'گفت‌وگو درباره یک محموله با مصطفی ↗',
 };
 
@@ -472,7 +472,7 @@ const ru: Strings = {
     'Пересчёт идёт по курсам из раздела «Валюты», а не по курсу банка на день оплаты.',
     'Решают тариф перевозчика или терминала и ваш договор. Это помощь в планировании и проверке счетов, не юридическая консультация.',
   ],
-  privacy: 'Ничего из введённого не отправляется и не сохраняется. Страница запрашивает у сервиса курсов только курсы на сегодня.',
+  privacy: 'Ничего из введённого не отправляется и не сохраняется. Страница запрашивает у этого сайта только курсы на сегодня.',
   discuss: 'Обсудить отправку с Mostafa ↗',
 };
 

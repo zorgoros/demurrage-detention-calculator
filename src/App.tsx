@@ -15,7 +15,8 @@ import { fill, type Language, translations } from './i18n/translations.ts';
 import { compute, daysOf, phasesOf } from './model.ts';
 import { mountWorld } from './world.ts';
 
-const RATES_URL = 'https://open.er-api.com/v6/latest/USD';
+// The site's own function fetches the rates (mostahub.com netlify/functions/rates.mjs); vite.config.ts proxies it in dev.
+const RATES_URL = '/api/rates';
 const RATES_KEY = 'ddc-rates';
 const RATES_TTL = 12 * 3600e3;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';

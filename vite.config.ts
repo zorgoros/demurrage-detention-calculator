@@ -24,7 +24,12 @@ const siteAssets = (): Plugin => ({
 export default defineConfig({
   base: './', // relative asset paths: the site serves the build at /insights/demurrage-detention-calculator/
   plugins: [react(), siteAssets()],
-  server: { port: 3001, open: false },
+  server: {
+    port: 3001,
+    open: false,
+    // On the site /api/rates is a Netlify function; in dev the same answer comes straight from its source.
+    proxy: { '/api/rates': { target: 'https://open.er-api.com', changeOrigin: true, rewrite: () => '/v6/latest/USD' } },
+  },
   build: {
     rollupOptions: {
       input: { en: resolve(__dirname, 'index.html'), fa: resolve(__dirname, 'fa/index.html'), ru: resolve(__dirname, 'ru/index.html') },

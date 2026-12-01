@@ -13,7 +13,9 @@ npm test        # engine tests (Node's own test runner, no packages)
 npm run build   # dist/: index.html, fa/, ru/ and assets/
 ```
 
-`npm run build:site` writes the build into `../../mostahub.com/insights/demurrage-detention-calculator/`. Run it only when the tool is approved for the site. That step also needs `https://open.er-api.com` added to `connect-src` in the site's `_headers`.
+`npm run build:site` writes the build into `../../mostahub.com/insights/demurrage-detention-calculator/`. Run it only when the tool is approved for the site.
+
+Exchange rates come from the site's own `/api/rates` (`mostahub.com/netlify/functions/rates.mjs`, which fetches ExchangeRate-API's open access rates), so the page calls only its own site and the CSP needs no new host. In dev, `vite.config.ts` proxies `/api/rates` to the same source.
 
 ## How it fits the site
 - **Shared frame:** the page uses the site's own frame and is not bundled with it.
